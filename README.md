@@ -1,4 +1,4 @@
-# tech-blog-writer
+# tech-blog-writer-skill
 
 面向初中级开发者的技术长文写作技能。输入一个 GitHub 项目名称或仓库地址，自动完成资料检索、结构分析、竞品对比，并生成一篇可直接发布的 Markdown 技术博客、项目评测或使用教程。
 
@@ -19,13 +19,13 @@
 - **选型决策矩阵**：使用具体用户画像（如“3–5 人创业团队、无专职运维”）给出可执行建议。
 - **可运行代码示例**：安装步骤从零开始，示例代码要求可复现，并标注环境依赖。
 - **结构化长文**：大量使用表格、列表、代码块；按项目特征选择是否使用 Mermaid 流程图。
-- **自动保存**：生成完整 Markdown 后保存到 `output/tech-blog-writer/`，文件名优先使用中文标题。
+- **自动保存**：生成完整 Markdown 后保存到 `output/tech-blog-writer-skill/`，文件名优先使用中文标题。
 - **失败可恢复**：WebFetch 被拦截时改用 `curl`，仍失败则请用户提供 README；资料不足时明确说明而不是编造数据。
 
 ## 目录结构
 
 ```text
-tech-blog-writer/
+tech-blog-writer-skill/
 ├── README.md          # 项目说明（本文件）
 ├── LICENSE            # MIT 许可证
 ├── SKILL.md           # 技能主体：输入解析、写作流程、模板、质量清单
@@ -49,18 +49,18 @@ tech-blog-writer/
 
 ```bash
 # 进入项目目录
-cd tech-blog-writer
+cd tech-blog-writer-skill
 
 # 方式一：Claude Code 用户级技能目录
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)" ~/.claude/skills/tech-blog-writer
+ln -s "$(pwd)" ~/.claude/skills/tech-blog-writer-skill
 ```
 
 也可以把整个目录复制到项目级技能目录：
 
 ```bash
 mkdir -p .claude/skills
-cp -R tech-blog-writer .claude/skills/
+cp -R tech-blog-writer-skill .claude/skills/
 ```
 
 ### 其他智能体
@@ -77,7 +77,7 @@ cp -R tech-blog-writer .claude/skills/
 | `curl` | 推荐 | `SKILL.md` 中的资料采集命令基于 `curl` |
 | `jq` | 可选 | 格式化 GitHub API 返回的 JSON |
 | GitHub Token | 可选 | 匿名 API 限流时，可在自己的请求中携带 Token；本项目不内置、不存储任何 Token |
-| 输出目录 | 可选 | 默认 `output/tech-blog-writer/`，可由用户在对话中指定 |
+| 输出目录 | 可选 | 默认 `output/tech-blog-writer-skill/`，可由用户在对话中指定 |
 
 > 技能不会读取本地凭据文件，也不会自动上传任何内容。若在命令中手动使用 Token，请注意不要将命令历史或配置文件提交到版本控制。
 
@@ -114,7 +114,7 @@ cp -R tech-blog-writer .claude/skills/
 默认保存到：
 
 ```text
-output/tech-blog-writer/
+output/tech-blog-writer-skill/
 └── {文章标题}.md
 ```
 
@@ -184,7 +184,7 @@ output/tech-blog-writer/
 
 **Q：可以指定输出目录吗？**
 
-可以。在对话中说明保存路径即可；默认使用 `output/tech-blog-writer/`。
+可以。在对话中说明保存路径即可；默认使用 `output/tech-blog-writer-skill/`。
 
 **Q：支持非 GitHub 项目吗？**
 

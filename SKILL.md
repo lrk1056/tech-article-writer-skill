@@ -1,5 +1,5 @@
 ---
-name: tech-blog-writer
+name: tech-blog-writer-skill
 description: >
   当用户要求撰写技术博客、技术文章、项目评测、项目分析或开源项目使用教程时自动触发。
   特别适用于用户提供了 GitHub 项目名称或地址，希望得到一篇面向初中级开发者的详细技术内容的场景。
@@ -972,7 +972,7 @@ flowchart LR
 7. **展示结果**：将文章呈现给用户，并询问是否需要调整
    
    🔴 **CHECKPOINT 2**：文章完成后，询问用户：
-   > "文章已保存到 `output/tech-blog-writer/` 目录。需要调整哪些部分？[整体满意/需要补充 X/需要修改 Y]"
+   > "文章已保存到 `output/tech-blog-writer-skill/` 目录。需要调整哪些部分？[整体满意/需要补充 X/需要修改 Y]"
 
 ## 输出与保存
 
@@ -982,8 +982,8 @@ flowchart LR
 
 ### 输出目录
 
-- 默认保存到当前工作目录下的 `output/tech-blog-writer/` 目录
-- 如果 `output/tech-blog-writer/` 不存在，先用 `mkdir -p output/tech-blog-writer` 创建
+- 默认保存到当前工作目录下的 `output/tech-blog-writer-skill/` 目录
+- 如果 `output/tech-blog-writer-skill/` 不存在，先用 `mkdir -p output/tech-blog-writer-skill` 创建
 - 用户可以通过参数指定其他输出路径
 
 ### 文件命名规则
@@ -998,11 +998,11 @@ flowchart LR
 
 | 场景 | 文件名格式 | 示例 |
 |------|-----------|------|
-| 默认 | `output/tech-blog-writer/{中文标题}.md` | `output/tech-blog-writer/微信公众号文章OCR工具介绍.md` |
-| 教程视角 | `output/tech-blog-writer/{中文标题}-教程.md` | `output/tech-blog-writer/PageAgent使用教程.md` |
-| 评测视角 | `output/tech-blog-writer/{中文标题}-评测.md` | `output/tech-blog-writer/Trae评测-新手IDE首选.md` |
+| 默认 | `output/tech-blog-writer-skill/{中文标题}.md` | `output/tech-blog-writer-skill/微信公众号文章OCR工具介绍.md` |
+| 教程视角 | `output/tech-blog-writer-skill/{中文标题}-教程.md` | `output/tech-blog-writer-skill/PageAgent使用教程.md` |
+| 评测视角 | `output/tech-blog-writer-skill/{中文标题}-评测.md` | `output/tech-blog-writer-skill/Trae评测-新手IDE首选.md` |
 | 用户指定 | 使用用户指定的文件名 | — |
-| 回退 | 无法提取中文标题时使用 `{repo-name}.md` | `output/tech-blog-writer/page-agent.md` |
+| 回退 | 无法提取中文标题时使用 `{repo-name}.md` | `output/tech-blog-writer-skill/page-agent.md` |
 
 **标题提取示例**：
 
@@ -1039,7 +1039,7 @@ flowchart LR
 - [ ] 内容充实，不刻意限制字数
 - [ ] **流程图智能判断**：根据项目特征自动决定是否使用流程图，不强制要求
 - [ ] **流程图质量**：中文描述完整、颜色使用规范、文字与图表互补不重复
-- [ ] **文章已保存到 `output/tech-blog-writer/` 目录**（必须项，不能遗漏）
+- [ ] **文章已保存到 `output/tech-blog-writer-skill/` 目录**（必须项，不能遗漏）
 - [ ] 保存后向用户报告文件路径和大小
 
 ## 注意事项
@@ -1099,7 +1099,7 @@ flowchart LR
 | 15 | **目录结构只给树状图** | `├── src/` 这样列出来没有信息量，读者不知道每个目录干什么 | 对核心目录逐个解析：文件数量、核心文件表格、调用链路说明 |
 | 16 | **表格留空** | 模板表格的示例数据（`...`、`待补充`）直接输出，是半成品 | 表格必须填充实际数据，宁可删除章节也不要留空表格 |
 | 17 | **互联网黑话** | "赋能"、"抓手"、"闭环"、"打通"、"降维打击" | 说人话。用"帮助"、"关键"、"完整流程"、"连接"、"简化" |
-| 18 | **写完不保存** | 文章只在对话中展示，用户关闭对话就丢失了 | 必须用 Write 工具保存到 `output/tech-blog-writer/` 目录 |
+| 18 | **写完不保存** | 文章只在对话中展示，用户关闭对话就丢失了 | 必须用 Write 工具保存到 `output/tech-blog-writer-skill/` 目录 |
 
 ### 红灯场景（必须停止）
 
