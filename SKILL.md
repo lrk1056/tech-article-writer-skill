@@ -1,6 +1,6 @@
 ---
 name: tech-article-writer
-version: "2.0.0"
+version: "1.0.0"
 display_name: 技术长文写作
 display_name_en: Technical Article Writer
 description: 撰写面向初中级开发者的技术文章，覆盖博客、项目评测与开源项目使用教程。当用户给出 GitHub 仓库地址、owner/repo 或项目名，并要求"写一篇博客/文章/评测/分析/介绍""这个项目怎么用""做个入门教程"时使用。产出为完整 Markdown 长文，包含真实项目数据、可运行示例、目录与架构解析、同领域竞品对比和选型建议。不适用于：纯营销软文、无公开资料的项目、只写优点的推广稿、非技术类内容。

@@ -4,7 +4,7 @@
 
 | 技能标识 | 版本 | 中文名 | 英文名 |
 |:---|:---|:---|:---|
-| `tech-article-writer` | `2.0.0` | 技术长文写作 | Technical Article Writer |
+| `tech-article-writer` | `1.0.0` | 技术长文写作 | Technical Article Writer |
 
 面向初中级开发者的技术长文写作技能。输入一个 GitHub 项目名称或仓库地址，自动完成资料检索、结构分析、竞品对比，并生成一篇可直接发布的 Markdown 技术文章、项目评测或使用教程。
 
