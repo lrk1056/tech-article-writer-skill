@@ -1,5 +1,11 @@
 # tech-article-writer
 
+技术长文写作 · Technical Article Writer
+
+| 技能标识 | 版本 | 中文名 | 英文名 |
+|:---|:---|:---|:---|
+| `tech-article-writer` | `2.0.0` | 技术长文写作 | Technical Article Writer |
+
 面向初中级开发者的技术长文写作技能。输入一个 GitHub 项目名称或仓库地址，自动完成资料检索、结构分析、竞品对比，并生成一篇可直接发布的 Markdown 技术文章、项目评测或使用教程。
 
 项目本身不含可执行代码，核心是 [`SKILL.md`](SKILL.md) 中定义的工作流、红线与失败恢复策略，配合 [`references/`](references/) 下的写作模板、竞品方法、采集手册与质量清单，可被 Claude Code、Cursor 等支持技能文件的智能体加载。
@@ -27,16 +33,16 @@ tech-article-writer/
 ├── LICENSE                            # MIT 许可证
 ├── SKILL.md                           # 核心：视角判定、执行流程、红线、失败处理
 ├── references/
-    ├── data-collection.md             # GitHub API 采集命令、限流预算、工具映射
-    ├── competitor-research.md         # 竞品筛选、维度选择、争议与决策矩阵
-    ├── template-review.md             # 评测/混合视角 9 章骨架
-    ├── template-tutorial.md           # 教程视角 15 章骨架
-    ├── topic-tutorial.md              # 技术栈型主题（X 在 Y 中）的适配写法
-    ├── mermaid-guide.md               # 流程图判断与写法
-    └── style-and-quality.md           # 写作风格、验收清单、反模式、禁区
+│   ├── data-collection.md             # GitHub API 采集命令、限流预算、工具映射
+│   ├── competitor-research.md         # 竞品筛选、维度选择、争议与决策矩阵
+│   ├── template-review.md             # 评测/混合视角 9 章骨架
+│   ├── template-tutorial.md           # 教程视角 15 章骨架
+│   ├── topic-tutorial.md              # 技术栈型主题（X 在 Y 中）的适配写法
+│   ├── mermaid-guide.md               # 流程图判断与写法
+│   └── style-and-quality.md           # 写作风格、验收清单、反模式、禁区
 ```
 
-`SKILL.md` 约 170 行，触发时只加载它；模板与方法在对应步骤按需读取，避免每次触发都灌入整包规则。
+`SKILL.md` 约 175 行，触发时只加载它；模板与方法在对应步骤按需读取，避免每次触发都灌入整包规则。
 
 ## 环境要求
 
@@ -48,12 +54,18 @@ tech-article-writer/
 | Python 3 | 可选，用于统计文件树、解析 JSON |
 | API Key | 不需要（GitHub 匿名 API 有速率限制） |
 
+## 仓库
+
+- Gitee（主仓库）：<https://gitee.com/liurenkui/tech-article-writer-skill>
+- GitHub（镜像）：<https://github.com/lrk1056/tech-article-writer-skill>
+
 ## 安装
 
 本项目不需要安装 Python 依赖，安装的本质是把技能目录放到智能体可发现的位置。
 
 ```bash
-# 进入项目目录
+# 克隆并进入项目目录（目录名与技能 name 字段保持一致）
+git clone https://gitee.com/liurenkui/tech-article-writer-skill.git tech-article-writer
 cd tech-article-writer
 
 # 方式一：Claude Code 用户级技能目录
