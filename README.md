@@ -2,11 +2,11 @@
 
 技术长文写作 · Technical Article Writer
 
-| 技能标识 | 版本 | 中文名 | 英文名 |
-|:---|:---|:---|:---|
-| `tech-article-writer` | `1.0.0` | 技术长文写作 | Technical Article Writer |
+| 技能标识 | 版本 | 中文名 | 英文名 | 作者 |
+|:---|:---|:---|:---|:---|
+| `tech-article-writer` | `1.0.0` | 技术长文写作 | Technical Article Writer | 刘仁奎 |
 
-面向初中级开发者的技术长文写作技能。输入一个 GitHub 项目名称或仓库地址，自动完成资料检索、结构分析、竞品对比，并生成一篇可直接发布的 Markdown 技术文章、项目评测或使用教程。
+面向不同经验层次的开发者、技术写作者与开源维护者的技术长文写作技能。输入一个 GitHub 项目名称或仓库地址，自动完成资料检索、结构分析、竞品对比，并生成一篇可直接发布的 Markdown 技术文章、项目评测或使用教程。
 
 项目本身不含可执行代码，核心是 [`SKILL.md`](SKILL.md) 中定义的工作流、红线与失败恢复策略，配合 [`references/`](references/) 下的写作模板、竞品方法、采集手册与质量清单，可被 Claude Code、Cursor 等支持技能文件的智能体加载。
 
@@ -111,7 +111,7 @@ cp -R tech-article-writer .claude/skills/
 ### 2. 使用教程
 
 ```text
-帮我写一篇 gin-gonic/gin 的入门教程，面向初中级 Go 开发者。
+帮我写一篇 gin-gonic/gin 的入门教程，面向不同经验层次的 Go 开发者。
 ```
 
 ### 3. 指定重点

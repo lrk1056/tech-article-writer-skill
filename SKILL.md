@@ -3,15 +3,24 @@ name: tech-article-writer
 version: "1.0.0"
 display_name: 技术长文写作
 display_name_en: Technical Article Writer
-description: 撰写面向初中级开发者的技术文章，覆盖博客、项目评测与开源项目使用教程。当用户给出 GitHub 仓库地址、owner/repo 或项目名，并要求"写一篇博客/文章/评测/分析/介绍""这个项目怎么用""做个入门教程"时使用。产出为完整 Markdown 长文，包含真实项目数据、可运行示例、目录与架构解析、同领域竞品对比和选型建议。不适用于：纯营销软文、无公开资料的项目、只写优点的推广稿、非技术类内容。
-description_zh: 面向初中级开发者的技术文章写作技能，覆盖博客、项目评测与使用教程。输入 GitHub 项目或“技术 X 在 Y 中”的主题，完成资料检索、结构分析、竞品对比与成稿，产出带真实数据、可运行示例、图表与选型建议的 Markdown 长文。不适用于纯营销软文、无公开资料的项目，以及只写优点的推广稿。
-description_en: A writing skill for technical articles, including blog posts, project reviews, and hands-on tutorials aimed at junior and mid-level developers. Given a GitHub project or a "technology X in stack Y" topic, it researches sources, analyzes structure, compares alternatives, and produces a long-form Markdown article with verified data, runnable examples, diagrams, and selection guidance. Not for marketing copy, projects without public information, or one-sided promotional pieces.
+description: 撰写面向不同经验层次开发者的技术文章，覆盖博客、开源项目评测、架构分析与上手教程。当用户给出 GitHub 仓库、owner/repo、项目名或“技术 X 在 Y 中”主题，要求写文章、评测、分析或教程时使用。
+description_zh: 面向开发者、技术写作者与开源维护者的技术长文写作技能，覆盖项目评测、架构解析、上手教程与技术栈实战，强调真实数据、可运行示例和竞品对比。
+description_en: A technical writing skill for developers, technical writers, and open-source maintainers. It covers project reviews, architecture deep dives, hands-on tutorials, and stack-specific guides with verified data, runnable examples, and competitor analysis.
+examples_zh:
+  - "分析 https://github.com/vitejs/vite，写一篇面向不同经验层次开发者的评测。"
+  - "写一篇 Milvus 3.x + Spring Boot 的入门教程，带可运行示例。"
+  - "评测 redis/redis，重点讲架构，并和 KeyDB、Memcached 对比。"
+examples_en:
+  - "Review https://github.com/vitejs/vite for developers at different experience levels."
+  - "Write a hands-on Milvus 3.x + Spring Boot tutorial with runnable examples."
+  - "Review redis/redis, focusing on architecture and comparing it with KeyDB and Memcached."
+author: "刘仁奎"
 license: MIT
 ---
 
 # 技术长文写作
 
-面向初中级开发者的技术长文写作技能：把一个公开的开源项目，写成一章有数据、有代码、有对比、
+面向不同经验层次开发者的技术长文写作技能：把一个公开的开源项目，写成一章有数据、有代码、有对比、
 能直接发布的 Markdown 文章。
 
 ## 何时使用
@@ -29,7 +38,7 @@ license: MIT
 | 项目标识 | 是 | — | GitHub URL、`owner/repo`、项目名，或「技术 X + 宿主技术栈」主题 |
 | 写作视角 | 否 | 见下方判定表 | `评测` / `教程` / `混合` |
 | 重点章节 | 否 | — | 如"重点讲架构""对比 X 和 Y" |
-| 目标读者 | 否 | 初中级开发者（1–3 年经验） | 术语首次出现要解释 |
+| 目标读者 | 否 | 开发者（经验不限，默认保证可读性） | 术语首次出现要解释 |
 | 输出路径 | 否 | `output/tech-article-writer/{标题}/` | 用户可指定 |
 
 ## 主题类型
@@ -37,7 +46,7 @@ license: MIT
 | 类型 | 判定 | 处理 |
 |:---|:---|:---|
 | 仓库型 | 给的是 GitHub 地址、`owner/repo` 或项目名 | 走评测 / 教程模板 |
-| 技术栈型 | "技术 X 在 Y 中怎么用"，如 Milvus + Spring Boot、Redis + NestJS | 读 [`references/topic-tutorial.md`](references/topic-tutorial.md)，教程模板为骨架，第五章换成宿主调用链 |
+| 技术栈型 | "技术 X 在 Y 中怎么用"，如 Milvus + Spring Boot、Redis + NestJS | 读 @references/topic-tutorial.md，教程模板为骨架，第五章换成宿主调用链 |
 
 两种类型都要遵守后面的采集、竞品与自检要求，区别只在"核心对象"和"目录结构章节写什么"。
 
@@ -47,8 +56,8 @@ license: MIT
 
 | 用户用词 | 视角 | 使用模板 |
 |:---|:---|:---|
-| "怎么用""教程""入门""上手""使用指南" | 教程 | [`references/template-tutorial.md`](references/template-tutorial.md) |
-| "评测""分析""介绍""盘点""这个项目怎么样" | 评测 | [`references/template-review.md`](references/template-review.md) |
+| "怎么用""教程""入门""上手""使用指南" | 教程 | @references/template-tutorial.md |
+| "评测""分析""介绍""盘点""这个项目怎么样" | 评测 | @references/template-review.md |
 | 只给了项目名/地址，没有任何倾向 | 混合 | 评测模板为骨架，第七章并入教程的实战 walkthrough |
 
 判定后一句话告知用户将采用哪种视角。用户已明确视角、或明确说"直接写"时，不要为此单独停顿一轮。
@@ -66,7 +75,7 @@ license: MIT
 ### 第二步：采集真实数据
 
 **核心原则：先用 3 个请求拿到全貌，再按需深挖。** 具体命令、参数与降级路径见
-[`references/data-collection.md`](references/data-collection.md)。
+@references/data-collection.md。
 
 最小请求集（约 3 次 API 调用）：
 
@@ -100,7 +109,7 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
 
 ### 第四步：竞品研究
 
-方法与输出格式见 [`references/competitor-research.md`](references/competitor-research.md)。
+方法与输出格式见 @references/competitor-research.md。
 
 硬性要求（细节在该文件）：
 
@@ -115,11 +124,11 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
   但裁剪要在文首说明。
 - 表格必须填满；宁可删章节，也不要留 `...`、`待补充`。
 - 代码示例可直接运行，或明确标注所需环境；每个示例前有一句话说明它在做什么。
-- 需要流程图时按 [`references/mermaid-guide.md`](references/mermaid-guide.md) 判断，不强制。
+- 需要流程图时按 @references/mermaid-guide.md 判断，不强制。
 
 ### 第六步：自检
 
-对照 [`references/style-and-quality.md`](references/style-and-quality.md) 的验收清单逐项检查，
+对照 @references/style-and-quality.md 的验收清单逐项检查，
 重点确认：数据真实、章节完整、表格无空、示例可运行、竞品同领域且有链接。
 
 ### 第七步：保存与报告
@@ -166,10 +175,10 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
 
 | 文件 | 何时读 |
 |:---|:---|
-| [`references/data-collection.md`](references/data-collection.md) | 采集数据前；需要命令、限流策略、工具映射时 |
-| [`references/topic-tutorial.md`](references/topic-tutorial.md) | 主题是"技术 X 在 Y 中怎么用"时 |
-| [`references/competitor-research.md`](references/competitor-research.md) | 做竞品对比与选型矩阵前 |
-| [`references/template-review.md`](references/template-review.md) | 评测/混合视角写作前 |
-| [`references/template-tutorial.md`](references/template-tutorial.md) | 教程视角写作前 |
-| [`references/mermaid-guide.md`](references/mermaid-guide.md) | 决定画流程图、或需要图表示例时 |
-| [`references/style-and-quality.md`](references/style-and-quality.md) | 写作中与交付前自检 |
+| @references/data-collection.md | 采集数据前；需要命令、限流策略、工具映射时 |
+| @references/topic-tutorial.md | 主题是"技术 X 在 Y 中怎么用"时 |
+| @references/competitor-research.md | 做竞品对比与选型矩阵前 |
+| @references/template-review.md | 评测/混合视角写作前 |
+| @references/template-tutorial.md | 教程视角写作前 |
+| @references/mermaid-guide.md | 决定画流程图、或需要图表示例时 |
+| @references/style-and-quality.md | 写作中与交付前自检 |
