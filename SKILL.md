@@ -3,16 +3,16 @@ name: tech-article-writer
 version: "1.0.0"
 display_name: 技术长文写作
 display_name_en: Technical Article Writer
-description: 撰写面向不同经验层次开发者的技术文章，覆盖博客、开源项目评测、架构分析与上手教程。当用户给出 GitHub 仓库、owner/repo、项目名或“技术 X 在 Y 中”主题，要求写文章、评测、分析或教程时使用。
-description_zh: 面向开发者、技术写作者与开源维护者的技术长文写作技能，覆盖项目评测、架构解析、上手教程与技术栈实战，强调真实数据、可运行示例和竞品对比。
-description_en: A technical writing skill for developers, technical writers, and open-source maintainers. It covers project reviews, architecture deep dives, hands-on tutorials, and stack-specific guides with verified data, runnable examples, and competitor analysis.
+description: 撰写面向不同经验层次开发者的图文技术文章，覆盖博客、开源项目评测、架构分析与上手教程。当用户给出 GitHub 仓库、owner/repo、项目名或“技术 X 在 Y 中”主题，要求写文章、评测、分析或教程时使用；配图只用于解释，不为配图而配图。
+description_zh: 面向开发者、技术写作者与开源维护者的图文长文写作技能，覆盖项目评测、架构解析、上手教程与技术栈实战，强调真实数据、可运行示例、真实配图与竞品对比；图片只用于降低理解成本，不做装饰。
+description_en: A technical writing skill for developers, technical writers, and open-source maintainers. It produces illustrated long-form articles—project reviews, architecture deep dives, hands-on tutorials, and stack-specific guides—with verified data, runnable examples, and purposeful visuals; images are used to explain, never as decoration.
 examples_zh:
   - "分析 https://github.com/vitejs/vite，写一篇面向不同经验层次开发者的评测。"
-  - "写一篇 Milvus 3.x + Spring Boot 的入门教程，带可运行示例。"
+  - "写一篇 Milvus 3.x + Spring Boot 的图文教程，带架构图和可运行示例。"
   - "评测 redis/redis，重点讲架构，并和 KeyDB、Memcached 对比。"
 examples_en:
   - "Review https://github.com/vitejs/vite for developers at different experience levels."
-  - "Write a hands-on Milvus 3.x + Spring Boot tutorial with runnable examples."
+  - "Write an illustrated Milvus 3.x + Spring Boot tutorial with an architecture diagram and runnable examples."
   - "Review redis/redis, focusing on architecture and comparing it with KeyDB and Memcached."
 author: "刘仁奎"
 license: MIT
@@ -20,8 +20,8 @@ license: MIT
 
 # 技术长文写作
 
-面向不同经验层次开发者的技术长文写作技能：把一个公开的开源项目，写成一章有数据、有代码、有对比、
-能直接发布的 Markdown 文章。
+面向不同经验层次开发者的图文技术长文写作技能：把一个公开的开源项目，写成一篇有数据、有代码、有对比、
+必要时有真实配图、能直接发布的 Markdown 文章。
 
 ## 何时使用
 
@@ -120,6 +120,13 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
 
 ### 第五步：撰写
 
+先列配图清单，再动笔：
+
+- 每个核心章节最多 1 张必要图：架构图、流程图、界面截图、报错截图。
+- 优先官方文档/仓库原图或真实运行截图；找不到合适图就用表格或文字说明。
+- 图必须服务于解释，不为"看起来像图文"而配图；不用装饰图、占位图或生成图冒充官方图。
+- 图下注明来源与许可，alt 写清这张图说明什么；图片放入 `{标题}/imgs/`，正文用相对路径引用。
+
 - 按所选模板的章节骨架写，**允许按项目特征裁剪**（项目没有 CLI 就不要硬凑安装章节），
   但裁剪要在文首说明。
 - 表格必须填满；宁可删章节，也不要留 `...`、`待补充`。
@@ -129,14 +136,15 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
 ### 第六步：自检
 
 对照 @references/style-and-quality.md 的验收清单逐项检查，
-重点确认：数据真实、章节完整、表格无空、示例可运行、竞品同领域且有链接。
+重点确认：数据真实、章节完整、表格无空、示例可运行、竞品同领域且有链接；
+每张图都有 alt、来源与许可，正文确实引用了它，且没有为配图而配图。
 
 ### 第七步：保存与报告
 
 1. 取标题：用 H1 的核心词，去掉 `：` 或 `——` 后的副标题；保留 `C++`、`SpringBoot` 这类技术名里的
    `-`、`+`、`.`；替换 `/ \ : * ? " < > |`，控制在 30 字以内。目录名与文章文件名都用这个标题；
    重名时在两者后加 `-YYYYMMDD`。
-2. 建目录：`mkdir -p "output/tech-article-writer/{标题}/imgs"`；没有合适图片时不建 `imgs/`。
+2. 建目录：`mkdir -p "output/tech-article-writer/{标题}"`；有合格配图时再建 `imgs/`。
 3. 文章写入 `{标题}/{标题}.md`；图片下载到 `{标题}/imgs/`，正文用相对路径 `imgs/xxx.png`，
    图片名用语义化英文（如 `architecture.png`），不用 `1.png`。
 4. 用写文件工具把**完整** Markdown 落到磁盘，不能只在对话里展示。
@@ -158,6 +166,7 @@ curl -sS --fail -H 'Accept: application/vnd.github+json' \
 8. 资料不足时降级并说明，而不是补全想象出来的细节。
 9. 不把没跑过的代码称为"可运行"；未执行就在文末标注"未验证"及原因。
 10. 不把不同文章的图片混在同一个 `imgs/` 目录；每篇文章的 `{标题}.md` 与 `imgs/` 放在同一 bundle 内。
+11. 不为配图而配图；没有合适图片就不建 `imgs/`、不加引用，不用装饰图或占位图凑版面。
 
 ## 失败处理
 
